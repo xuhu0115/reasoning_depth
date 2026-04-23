@@ -1,5 +1,5 @@
-# reference/
-# configs/
+reference/
+configs/
 
-# code/model.py
-# code/train_single_axis.py
+code/model.py
+code/train_single_axis.py

@@ -21,7 +21,7 @@ import argparse
 from pathlib import Path
 from typing import Optional
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, BadRequestError
 
 # ──────────────────────────────────────────────
 # 常量
@@ -29,15 +29,33 @@ from openai import OpenAI
 
 SILICONFLOW_BASE_URL = "https://api.siliconflow.cn/v1"
 
-# 每个 depth 最多测试的样本数（防止超长序列耗时过久）
+# 每个 depth 最多测试的样本数
 MAX_SAMPLES_PER_DEPTH = 10
-
-# 超长序列跳过阈值（字符数）；d=5000 时 input 约 200k 字符
-SKIP_INPUT_CHARS = 50_000
 
 # API 重试参数
 MAX_RETRIES = 3
 RETRY_DELAY = 5  # seconds
+
+# 客户端超时（秒）：推理模型 CoT 输出较长，非流式请求容易 504，设大一些
+CLIENT_TIMEOUT = 300
+
+# max_tokens：推理模型（DeepSeek-R1 等）会先输出 CoT 再给答案，需要留足空间。
+# 硅基流动建议不要设为上下文长度最大值，留出 10k tokens 给输入。
+# 此处设为 8192，足够容纳 CoT + n_Y=5 条链的答案。
+MAX_OUTPUT_TOKENS = 8192
+
+MODEL_REGISTRY: dict[str, int] = {
+    # ── 新增模型 ──────────────────────────────────────
+    "Pro/moonshotai/Kimi-K2.6":        256_000,
+    "Pro/zai-org/GLM-5.1":             198_000,
+    "Pro/MiniMaxAI/MiniMax-M2.5":      192_000,
+    "Qwen/Qwen3.5-397B-A17B":          256_000,
+    # ── 原有模型 ──────────────────────────────────────
+    "deepseek-ai/DeepSeek-R1":          64_000,
+    "Qwen/Qwen3-235B-A22B":            128_000,
+}
+
+DEFAULT_CONTEXT_TOKENS = 32_000   # 未登记模型的保守默认值
 
 # ──────────────────────────────────────────────
 # Prompt 构造
@@ -135,25 +153,53 @@ def compute_metrics(pred_list: list[str], gold_list: list[str]) -> dict:
     }
 
 
+# 上下文超限错误的关键词（各家 API 措辞不同，统一匹配）
+CONTEXT_LIMIT_KEYWORDS = [
+    "context_length_exceeded",
+    "maximum context length",
+    "context window",
+    "token limit",
+    "too many tokens",
+    "input is too long",
+    "exceeds the model",
+    "reduce the length",
+]
+
+
+def is_context_limit_error(exc: Exception) -> bool:
+    """判断异常是否由上下文超限引起。"""
+    msg = str(exc).lower()
+    return any(kw in msg for kw in CONTEXT_LIMIT_KEYWORDS)
+
+
 # ──────────────────────────────────────────────
 # API 调用
 # ──────────────────────────────────────────────
 
-def call_api(client: OpenAI, model: str, messages: list[dict]) -> Optional[str]:
+# call_api 返回 (content, context_limit_hit)
+#   content          : 模型回复文本，失败时为 None
+#   context_limit_hit: True 表示本次失败是上下文超限导致的
+def call_api(client: OpenAI, model: str, messages: list[dict]) -> tuple[Optional[str], bool]:
     for attempt in range(MAX_RETRIES):
         try:
             resp = client.chat.completions.create(
                 model=model,
                 messages=messages,
                 temperature=0.0,
-                max_tokens=512,
+                # 推理模型（DeepSeek-R1 等）会先输出 CoT 再给答案，需要留足空间。
+                # 硅基流动建议不要设为上下文长度最大值，留出 10k tokens 给输入。
+                max_tokens=MAX_OUTPUT_TOKENS,
+                timeout=CLIENT_TIMEOUT,
             )
-            return resp.choices[0].message.content
+            return resp.choices[0].message.content, False
         except Exception as e:
+            if is_context_limit_error(e):
+                print(f"    [Context Limit] {e}")
+                return None, True   # 立即返回，不重试
             print(f"    [API Error] attempt {attempt+1}/{MAX_RETRIES}: {e}")
             if attempt < MAX_RETRIES - 1:
                 time.sleep(RETRY_DELAY)
-    return None
+    return None, False
 
 
 # ──────────────────────────────────────────────
@@ -171,7 +217,7 @@ def evaluate(
     if not api_key:
         raise ValueError("未找到 API key，请在 .env 中设置 SILICONFLOW_API_KEY=sk-...")
 
-    client = OpenAI(api_key=api_key, base_url=SILICONFLOW_BASE_URL)
+    client = OpenAI(api_key=api_key, base_url=SILICONFLOW_BASE_URL, timeout=CLIENT_TIMEOUT)
 
     # 读取数据，按 depth 分组
     samples_by_depth: dict[int, list] = {}
@@ -199,24 +245,33 @@ def evaluate(
             for d in depths_sorted:
                 samples = samples_by_depth[d][:MAX_SAMPLES_PER_DEPTH]
                 depth_metrics = []
+                context_limit_hit = False   # 该深度是否触发了上下文超限
 
                 for idx, sample in enumerate(samples):
                     input_seq = sample["input"]
-
-                    # 超长序列跳过
-                    if len(input_seq) > SKIP_INPUT_CHARS:
-                        print(f"    depth={d} sample#{idx} 跳过（input 长度 {len(input_seq)} > {SKIP_INPUT_CHARS}）")
-                        depth_metrics.append({"skipped": True, "depth": d})
-                        continue
 
                     messages = (build_few_shot_prompt(input_seq)
                                 if m == "few_shot"
                                 else build_zero_shot_prompt(input_seq))
 
-                    raw = call_api(client, model, messages)
+                    raw, ctx_hit = call_api(client, model, messages)
+
+                    if ctx_hit:
+                        # 上下文超限：标记本条，并跳过该深度剩余样本
+                        print(f"    depth={d} sample#{idx} [CONTEXT LIMIT] 跳过该深度剩余样本")
+                        depth_metrics.append({
+                            "skipped":    True,
+                            "depth":      d,
+                            "sample_id":  sample.get("id", idx),
+                            "input_len":  len(input_seq),
+                            "reason":     "context_limit",
+                        })
+                        context_limit_hit = True
+                        break   # 同一深度后续样本必然也超限，直接跳出
+
                     if raw is None:
-                        print(f"    depth={d} sample#{idx} API 调用失败")
-                        depth_metrics.append({"skipped": True, "depth": d, "error": "api_failed"})
+                        print(f"    depth={d} sample#{idx} [API FAILED]")
+                        depth_metrics.append({"skipped": True, "depth": d, "reason": "api_failed"})
                         continue
 
                     gold_list = parse_target(sample["target"])
@@ -224,12 +279,12 @@ def evaluate(
                     metrics   = compute_metrics(pred_list, gold_list)
 
                     record = {
-                        "depth":       d,
-                        "sample_id":   sample.get("id", idx),
-                        "input_len":   len(input_seq),
-                        "raw_output":  raw[:300],   # 只保留前 300 字符节省空间
-                        "gold":        gold_list,
-                        "pred":        pred_list,
+                        "depth":      d,
+                        "sample_id":  sample.get("id", idx),
+                        "input_len":  len(input_seq),
+                        "raw_output": raw[:300],
+                        "gold":       gold_list,
+                        "pred":       pred_list,
                         **metrics,
                     }
                     depth_metrics.append(record)
@@ -241,21 +296,29 @@ def evaluate(
                 valid = [r for r in depth_metrics if not r.get("skipped")]
                 if valid:
                     agg = {
-                        "depth":            d,
-                        "n_valid":          len(valid),
-                        "n_skipped":        len(depth_metrics) - len(valid),
-                        "exact_match_rate": sum(r["exact_match"] for r in valid) / len(valid),
-                        "soft_match_rate":  sum(r["soft_match"]  for r in valid) / len(valid),
-                        "mean_chain_acc":   sum(r["chain_acc"]   for r in valid) / len(valid),
-                        "samples":          depth_metrics,
+                        "depth":              d,
+                        "n_valid":            len(valid),
+                        "n_skipped":          len(depth_metrics) - len(valid),
+                        "context_limit_hit":  context_limit_hit,
+                        "exact_match_rate":   sum(r["exact_match"] for r in valid) / len(valid),
+                        "soft_match_rate":    sum(r["soft_match"]  for r in valid) / len(valid),
+                        "mean_chain_acc":     sum(r["chain_acc"]   for r in valid) / len(valid),
+                        "samples":            depth_metrics,
                     }
                 else:
-                    agg = {"depth": d, "n_valid": 0, "n_skipped": len(depth_metrics), "samples": depth_metrics}
+                    agg = {
+                        "depth":             d,
+                        "n_valid":           0,
+                        "n_skipped":         len(depth_metrics),
+                        "context_limit_hit": context_limit_hit,
+                        "samples":           depth_metrics,
+                    }
 
                 results[model][m][str(d)] = agg
                 if valid:
+                    ctx_flag = " [CTX LIMIT]" if context_limit_hit else ""
                     print(f"    depth={d:5d}  exact={agg['exact_match_rate']:.2f}  "
-                          f"soft={agg['soft_match_rate']:.2f}  chain_acc={agg['mean_chain_acc']:.2f}")
+                          f"soft={agg['soft_match_rate']:.2f}  chain_acc={agg['mean_chain_acc']:.2f}{ctx_flag}")
 
     # 保存结果
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
@@ -269,16 +332,22 @@ def evaluate(
 
 def print_summary(results: dict, depths: list, modes: list):
     print(f"\n{'='*60}")
-    print("汇总（exact_match_rate）")
+    print("汇总（exact_match_rate，[C] 表示该深度触发上下文超限）")
     print(f"{'='*60}")
-    header = f"{'depth':>8}" + "".join(f"  {m[:12]+'/'+model[-10:]:>22}" for model in results for m in modes)
+    header = f"{'depth':>8}" + "".join(f"  {(m[:6]+'/'+model.split('/')[-1])[:22]:>22}" for model in results for m in modes)
     print(header)
     for d in depths:
         row = f"{d:>8}"
         for model in results:
             for m in modes:
-                val = results[model][m].get(str(d), {}).get("exact_match_rate", float("nan"))
-                row += f"  {val:>22.2f}" if isinstance(val, float) else f"  {'N/A':>22}"
+                entry = results[model][m].get(str(d), {})
+                val   = entry.get("exact_match_rate")
+                ctx   = entry.get("context_limit_hit", False)
+                if val is None:
+                    cell = "N/A"
+                else:
+                    cell = f"{val:.2f}" + ("[C]" if ctx else "   ")
+                row += f"  {cell:>22}"
         print(row)
 
 
@@ -291,7 +360,12 @@ if __name__ == "__main__":
     parser.add_argument("--data",    default="./data/depth_boundary/all_boundary.jsonl",
                         help="合并后的 JSONL 数据文件")
     parser.add_argument("--models",  nargs="+",
-                        default=["deepseek-ai/DeepSeek-R1", "Qwen/Qwen3-235B-A22B"],
+                        default=[
+                            "Pro/moonshotai/Kimi-K2.6",
+                            "Pro/zai-org/GLM-5.1",
+                            "Pro/MiniMaxAI/MiniMax-M2.5",
+                            "Qwen/Qwen3.5-397B-A17B",
+                        ],
                         help="硅基流动模型 ID 列表")
     parser.add_argument("--mode",    choices=["zero_shot", "few_shot", "both"],
                         default="both", help="Prompt 模式")
