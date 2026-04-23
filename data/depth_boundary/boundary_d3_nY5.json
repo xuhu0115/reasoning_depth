@@ -1,0 +1,162 @@
+[
+  {
+    "input": "XXVYU>SZYUX|SZYUX>UYVYY|UYVYY>TYVYX|TYVYX>1|XXVYU?:1,TZSSU>TYUWU|TYUWU>VYWVS|VYWVS>VUUWW|VUUWW>0|TZSSU?:0,XXWTX>XTUUV|XTUUV>XSWSW|XSWSW>TTSTW|TTSTW>1|XXWTX?:1,XXSSY>USTTV|USTTV>ZZWWV|ZZWWV>UTVVY|UTVVY>1|XXSSY?:1,ZYYZY>STYUS|STYUS>TVXUV|TVXUV>XVUVW|XVUVW>0|ZYYZY?:0",
+    "target": "XXVYU?:1,TZSSU?:0,XXWTX?:1,XXSSY?:1,ZYYZY?:0",
+    "constants": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 0,
+    "is_train": false
+  },
+  {
+    "input": "YSXWS>XXWSZ|XXWSZ>WVSTZ|WVSTZ>SUVTZ|SUVTZ>0|YSXWS?:0,YUTYU>YTVXS|YTVXS>ZTUUT|ZTUUT>TYTVZ|TYTVZ>1|YUTYU?:1,XVXWT>UZZZW|UZZZW>WYUZV|WYUZV>TUUTT|TUUTT>1|XVXWT?:1,XWXZY>VSWZS|VSWZS>WSUUX|WSUUX>UYZYX|UYZYX>1|XWXZY?:1,UYTYV>TXYZY|TXYZY>USZUT|USZUT>YWXTV|YWXTV>0|UYTYV?:0",
+    "target": "YSXWS?:0,YUTYU?:1,XVXWT?:1,XWXZY?:1,UYTYV?:0",
+    "constants": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 1,
+    "is_train": false
+  },
+  {
+    "input": "UTTYY>XSVZT|XSVZT>STYUY|STYUY>YZTVU|YZTVU>0|UTTYY?:0,UXUUX>XZTSV|XZTSV>VVVXX|VVVXX>WTTYT|WTTYT>1|UXUUX?:1,TSVWT>SUUSX|SUUSX>XVVUS|XVVUS>USZXX|USZXX>1|TSVWT?:1,ZVTZU>TVUYT|TVUYT>XWYUZ|XWYUZ>XVSUY|XVSUY>0|ZVTZU?:0,TXZSW>XSWZW|XSWZW>VWWZX|VWWZX>WYVWY|WYVWY>1|TXZSW?:1",
+    "target": "UTTYY?:0,UXUUX?:1,TSVWT?:1,ZVTZU?:0,TXZSW?:1",
+    "constants": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 2,
+    "is_train": false
+  },
+  {
+    "input": "ZXSSY>XVXVW|XVXVW>VXTZZ|VXTZZ>VSXXS|VSXXS>1|ZXSSY?:1,YTUST>UZSZW|UZSZW>WXXWS|WXXWS>UUYZW|UUYZW>0|YTUST?:0,SYYWS>ZWXYX|ZWXYX>ZUSWS|ZUSWS>VZVUT|VZVUT>0|SYYWS?:0,UVZYV>SXZXZ|SXZXZ>SSUTV|SSUTV>XXSTZ|XXSTZ>0|UVZYV?:0,SYYXU>TUUXW|TUUXW>VVZZT|VVZZT>VVYVZ|VVYVZ>0|SYYXU?:0",
+    "target": "ZXSSY?:1,YTUST?:0,SYYWS?:0,UVZYV?:0,SYYXU?:0",
+    "constants": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 3,
+    "is_train": false
+  },
+  {
+    "input": "YZTYY>YWYZT|YWYZT>WSVSZ|WSVSZ>VUVUX|VUVUX>0|YZTYY?:0,YUWWX>SUUWY|SUUWY>YTSXX|YTSXX>SZXXV|SZXXV>1|YUWWX?:1,TXVWV>TWXZX|TWXZX>UWUVZ|UWUVZ>YYWWW|YYWWW>1|TXVWV?:1,YYWSS>WUUTX|WUUTX>TZWZX|TZWZX>WWSYU|WWSYU>1|YYWSS?:1,ZSVYV>TWSUV|TWSUV>SYXTT|SYXTT>ZVXSS|ZVXSS>0|ZSVYV?:0",
+    "target": "YZTYY?:0,YUWWX?:1,TXVWV?:1,YYWSS?:1,ZSVYV?:0",
+    "constants": [
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 4,
+    "is_train": false
+  },
+  {
+    "input": "VTZYV>TVVWT|TVVWT>WWWYS|WWWYS>UVWYY|UVWYY>1|VTZYV?:1,TZZYV>TUXZT|TUXZT>YTYVX|YTYVX>WYTXZ|WYTXZ>1|TZZYV?:1,WSVYU>SYZZX|SYZZX>XSXZU|XSXZU>SWZSX|SWZSX>0|WSVYU?:0,YUVUS>YUWSV|YUWSV>TSXXY|TSXXY>ZTUYS|ZTUYS>1|YUVUS?:1,SUVXS>TUVWS|TUVWS>YVXZS|YVXZS>YWVYS|YWVYS>0|SUVXS?:0",
+    "target": "VTZYV?:1,TZZYV?:1,WSVYU?:0,YUVUS?:1,SUVXS?:0",
+    "constants": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 5,
+    "is_train": false
+  },
+  {
+    "input": "YVTVU>XXYVW|XXYVW>SWUSW|SWUSW>VXVZY|VXVZY>0|YVTVU?:0,VSWXS>YYXUY|YYXUY>VUVYY|VUVYY>ZUYTS|ZUYTS>0|VSWXS?:0,WYYVV>WUSXW|WUSXW>USVUV|USVUV>YUWTY|YUWTY>1|WYYVV?:1,TSZWS>TZTUW|TZTUW>TSZUT|TSZUT>XWUTU|XWUTU>1|TSZWS?:1,YSWXX>SWWST|SWWST>SWUUY|SWUUY>XXYVU|XXYVU>1|YSWXX?:1",
+    "target": "YVTVU?:0,VSWXS?:0,WYYVV?:1,TSZWS?:1,YSWXX?:1",
+    "constants": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 6,
+    "is_train": false
+  },
+  {
+    "input": "WXSUV>SVUST|SVUST>TSXVS|TSXVS>SWUUT|SWUUT>1|WXSUV?:1,XTYVV>WYUVX|WYUVX>STSYX|STSYX>VUZUS|VUZUS>0|XTYVV?:0,XUTTU>STZWV|STZWV>SSSUY|SSSUY>SUXUZ|SUXUZ>1|XUTTU?:1,YSWWS>WVSTS|WVSTS>XYUUS|XYUUS>XTSYS|XTSYS>0|YSWWS?:0,ZUYTU>WXSUU|WXSUU>SXXYV|SXXYV>WSZXY|WSZXY>1|ZUYTU?:1",
+    "target": "WXSUV?:1,XTYVV?:0,XUTTU?:1,YSWWS?:0,ZUYTU?:1",
+    "constants": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 7,
+    "is_train": false
+  },
+  {
+    "input": "XXTTY>TTVTT|TTVTT>UZVVW|UZVVW>TVXTU|TVXTU>0|XXTTY?:0,VVXTX>WYWWY|WYWWY>USSTV|USSTV>TXSZZ|TXSZZ>1|VVXTX?:1,YUVZZ>WUUZW|WUUZW>YSXUT|YSXUT>TWYUY|TWYUY>1|YUVZZ?:1,SVVVU>VXSXT|VXSXT>TTYWV|TTYWV>YSUXT|YSUXT>1|SVVVU?:1,YZUTW>WSYXS|WSYXS>ZSWXT|ZSWXT>TUUYU|TUUYU>1|YZUTW?:1",
+    "target": "XXTTY?:0,VVXTX?:1,YUVZZ?:1,SVVVU?:1,YZUTW?:1",
+    "constants": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 8,
+    "is_train": false
+  },
+  {
+    "input": "XTTXU>VVUWV|VVUWV>YXSSS|YXSSS>XTVYS|XTVYS>1|XTTXU?:1,STVSS>SVVUV|SVVUV>ZZYXU|ZZYXU>TZXVX|TZXVX>1|STVSS?:1,UVWSY>YWUTZ|YWUTZ>SXZWW|SXZWW>YVYUS|YVYUS>1|UVWSY?:1,XWTSX>VYXUW|VYXUW>YZSZX|YZSZX>XZTWY|XZTWY>0|XWTSX?:0,STWYX>SSTVV|SSTVV>UVSSY|UVSSY>ZUYSV|ZUYSV>0|STWYX?:0",
+    "target": "XTTXU?:1,STVSS?:1,UVWSY?:1,XWTSX?:0,STWYX?:0",
+    "constants": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 3,
+    "vocab_size_used": 20,
+    "id": 9,
+    "is_train": false
+  }
+]

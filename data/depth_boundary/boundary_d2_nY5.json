@@ -1,0 +1,162 @@
+[
+  {
+    "input": "XWWWV>VVYWZ|VVYWZ>UVVWY|UVVWY>0|XWWWV?:0,ZYVXY>XZUXW|XZUXW>SSWWY|SSWWY>1|ZYVXY?:1,ZVYYU>TVYSY|TVYSY>XUTTU|XUTTU>1|ZVYYU?:1,SYSTV>YXWZS|YXWZS>SSWSW|SSWSW>1|SYSTV?:1,XZWZY>WWYYY|WWYYY>SUYUV|SUYUV>1|XZWZY?:1",
+    "target": "XWWWV?:0,ZYVXY?:1,ZVYYU?:1,SYSTV?:1,XZWZY?:1",
+    "constants": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 0,
+    "is_train": false
+  },
+  {
+    "input": "ZZVYX>ZXXXU|ZXXXU>VZXVV|VZXVV>0|ZZVYX?:0,TTYTU>TWVVT|TWVVT>YYZTU|YYZTU>1|TTYTU?:1,VZZXT>YYZXT|YYZXT>WWSUT|WWSUT>1|VZZXT?:1,UTUSV>XVSUT|XVSUT>WWXVT|WWXVT>0|UTUSV?:0,TWWZZ>VSTYV|VSTYV>WVZYZ|WVZYZ>1|TWWZZ?:1",
+    "target": "ZZVYX?:0,TTYTU?:1,VZZXT?:1,UTUSV?:0,TWWZZ?:1",
+    "constants": [
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 1,
+    "is_train": false
+  },
+  {
+    "input": "WTTYU>XZXUU|XZXUU>WXXSX|WXXSX>0|WTTYU?:0,SSTWX>SYYTV|SYYTV>XWSZS|XWSZS>0|SSTWX?:0,SXWXZ>VXXTS|VXXTS>VVXYV|VVXYV>1|SXWXZ?:1,WXSVW>VYYUZ|VYYUZ>UXWTW|UXWTW>1|WXSVW?:1,SWSST>YWWUW|YWWUW>XSSXW|XSSXW>1|SWSST?:1",
+    "target": "WTTYU?:0,SSTWX?:0,SXWXZ?:1,WXSVW?:1,SWSST?:1",
+    "constants": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 2,
+    "is_train": false
+  },
+  {
+    "input": "SZTTY>ZVUXY|ZVUXY>ZZYXS|ZZYXS>1|SZTTY?:1,VWSWU>TTVWY|TTVWY>WVXTS|WVXTS>0|VWSWU?:0,XWZYS>STVVV|STVVV>WYVYX|WYVYX>1|XWZYS?:1,ZVXTY>TYVVU|TYVVU>STXVW|STXVW>0|ZVXTY?:0,WVVST>ZXXVZ|ZXXVZ>WTXSV|WTXSV>1|WVVST?:1",
+    "target": "SZTTY?:1,VWSWU?:0,XWZYS?:1,ZVXTY?:0,WVVST?:1",
+    "constants": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 3,
+    "is_train": false
+  },
+  {
+    "input": "YYSTY>ZVSWT|ZVSWT>YTXUS|YTXUS>0|YYSTY?:0,SWSWU>WYVYW|WYVYW>UZWXV|UZWXV>0|SWSWU?:0,UWWXX>UWUXT|UWUXT>TWVVZ|TWVVZ>0|UWWXX?:0,XXXWY>YVWSS|YVWSS>YXWUX|YXWUX>0|XXXWY?:0,WXXSW>ZWTWW|ZWTWW>SZXWZ|SZXWZ>0|WXXSW?:0",
+    "target": "YYSTY?:0,SWSWU?:0,UWWXX?:0,XXXWY?:0,WXXSW?:0",
+    "constants": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 4,
+    "is_train": false
+  },
+  {
+    "input": "TXYUS>ZTUZX|ZTUZX>YSYWZ|YSYWZ>1|TXYUS?:1,XYVTT>YXZZV|YXZZV>YXVUZ|YXVUZ>1|XYVTT?:1,XZYYS>TZYWW|TZYWW>UTUVU|UTUVU>1|XZYYS?:1,UUUXX>XUYWZ|XUYWZ>TZUXT|TZUXT>1|UUUXX?:1,UYUXU>TXTUU|TXTUU>STYWU|STYWU>0|UYUXU?:0",
+    "target": "TXYUS?:1,XYVTT?:1,XZYYS?:1,UUUXX?:1,UYUXU?:0",
+    "constants": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 5,
+    "is_train": false
+  },
+  {
+    "input": "YTSSY>WVSSZ|WVSSZ>VSUTV|VSUTV>1|YTSSY?:1,XSWXW>SVTWU|SVTWU>YUZTS|YUZTS>0|XSWXW?:0,XXSZT>SZYZV|SZYZV>XZXWW|XZXWW>1|XXSZT?:1,SSSSY>TUSWY|TUSWY>TTVZY|TTVZY>0|SSSSY?:0,ZVXXY>ZTVVY|ZTVVY>SZXXZ|SZXXZ>0|ZVXXY?:0",
+    "target": "YTSSY?:1,XSWXW?:0,XXSZT?:1,SSSSY?:0,ZVXXY?:0",
+    "constants": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 6,
+    "is_train": false
+  },
+  {
+    "input": "UUZXS>USVXV|USVXV>TVYXX|TVYXX>1|UUZXS?:1,UZXXV>WUXXV|WUXXV>YXTZY|YXTZY>1|UZXXV?:1,ZWZXT>ZTVXS|ZTVXS>YWVYY|YWVYY>0|ZWZXT?:0,WVUVU>SVZTU|SVZTU>SVZWT|SVZWT>1|WVUVU?:1,ZXYSW>SXYYW|SXYYW>WZZTY|WZZTY>0|ZXYSW?:0",
+    "target": "UUZXS?:1,UZXXV?:1,ZWZXT?:0,WVUVU?:1,ZXYSW?:0",
+    "constants": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 7,
+    "is_train": false
+  },
+  {
+    "input": "USXSV>VWYYS|VWYYS>UUWSU|UUWSU>0|USXSV?:0,TZSWV>XWXXS|XWXXS>USYUT|USYUT>0|TZSWV?:0,UZSYU>XUUYW|XUUYW>TUSUY|TUSUY>1|UZSYU?:1,UZTZW>VVUYZ|VVUYZ>VVZZW|VVZZW>0|UZTZW?:0,UZZWZ>WTUTV|WTUTV>YTXST|YTXST>0|UZZWZ?:0",
+    "target": "USXSV?:0,TZSWV?:0,UZSYU?:1,UZTZW?:0,UZZWZ?:0",
+    "constants": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 8,
+    "is_train": false
+  },
+  {
+    "input": "UUVZW>VZTYS|VZTYS>UWVXU|UWVXU>1|UUVZW?:1,UYWYV>XZSTY|XZSTY>ZSSWW|ZSSWW>1|UYWYV?:1,YTUWU>UZTUY|UZTUY>ZZSTY|ZZSTY>1|YTUWU?:1,SWYXV>ZUWTX|ZUWTX>VVSWX|VVSWX>0|SWYXV?:0,ZVXZX>WXWWX|WXWWX>YSZSZ|YSZSZ>0|ZVXZX?:0",
+    "target": "UUVZW?:1,UYWYV?:1,YTUWU?:1,SWYXV?:0,ZVXZX?:0",
+    "constants": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "n_chains": 5,
+    "depth": 2,
+    "vocab_size_used": 15,
+    "id": 9,
+    "is_train": false
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "d2": {
+    "train_path": "./data/chain_reasoning/train_d2_nY12.json",
+    "test_path": "./data/chain_reasoning/test_d2_nY12.json",
+    "n_train": 10000,
+    "n_test": 2000,
+    "n_Y": 12,
+    "depth": 2,
+    "c_max": 2,
+    "shuffle_internal": true
+  },
+  "d4": {
+    "train_path": "./data/chain_reasoning/train_d4_nY12.json",
+    "test_path": "./data/chain_reasoning/test_d4_nY12.json",
+    "n_train": 10000,
+    "n_test": 2000,
+    "n_Y": 12,
+    "depth": 4,
+    "c_max": 2,
+    "shuffle_internal": true
+  },
+  "d6": {
+    "train_path": "./data/chain_reasoning/train_d6_nY12.json",
+    "test_path": "./data/chain_reasoning/test_d6_nY12.json",
+    "n_train": 10000,
+    "n_test": 2000,
+    "n_Y": 12,
+    "depth": 6,
+    "c_max": 2,
+    "shuffle_internal": true
+  },
+  "d8": {
+    "train_path": "./data/chain_reasoning/train_d8_nY12.json",
+    "test_path": "./data/chain_reasoning/test_d8_nY12.json",
+    "n_train": 10000,
+    "n_test": 2000,
+    "n_Y": 12,
+    "depth": 8,
+    "c_max": 2,
+    "shuffle_internal": true
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "d5000": {
+    "depth": 5000,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d5000_nY5.json"
+  },
+  "d2500": {
+    "depth": 2500,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d2500_nY5.json"
+  },
+  "d1250": {
+    "depth": 1250,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d1250_nY5.json"
+  },
+  "d625": {
+    "depth": 625,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d625_nY5.json"
+  },
+  "d312": {
+    "depth": 312,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d312_nY5.json"
+  },
+  "d156": {
+    "depth": 156,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d156_nY5.json"
+  },
+  "d78": {
+    "depth": 78,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d78_nY5.json"
+  },
+  "d39": {
+    "depth": 39,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d39_nY5.json"
+  },
+  "d20": {
+    "depth": 20,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d20_nY5.json"
+  },
+  "d10": {
+    "depth": 10,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d10_nY5.json"
+  },
+  "d5": {
+    "depth": 5,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d5_nY5.json"
+  },
+  "d3": {
+    "depth": 3,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d3_nY5.json"
+  },
+  "d2": {
+    "depth": 2,
+    "n_samples": 10,
+    "n_Y": 5,
+    "c_max": 2,
+    "shuffle_internal": false,
+    "path": "./data/depth_boundary/boundary_d2_nY5.json"
+  }
+}
