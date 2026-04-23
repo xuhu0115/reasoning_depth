@@ -1,0 +1,37 @@
+# 单轴校准实验配置
+
+# 数据路径
+
+  train_path: "./data/chain_reasoning/train_d4_nY12.json"
+  test_path: "./data/chain_reasoning/test_d4_nY12.json"
+  max_seq_len: 2000
+
+# 实验参数
+experiment:
+  epochs: 300
+  batch_size: 32
+  learning_rate: 0.0001
+  device: "cuda"
+
+# 覆盖短板实验
+coverage:
+  coverages: [0.2, 0.4, 0.6, 0.8, 1.0]
+  num_layers: 16
+  d_model: 128
+
+# 深度短板实验
+depth:
+  depths: [1, 2, 4, 8, 16]
+  coverage: 1.0
+  d_model: 128
+
+# 容量短板实验
+capacity:
+  capacities: [8, 16, 32, 64, 128]
+  coverage: 1.0
+  num_layers: 16
+
+# 输出路径
+output:
+  base_dir: "./results/single_axis"
+  plots_dir: "./results/plots"
